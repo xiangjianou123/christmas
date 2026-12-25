@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#051328">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'self'">
+<title>Noël · 圣诞回忆树</title>
+<meta name="description" content="在极光下点亮你的圣诞回忆树。挥手翻看照片，写下专属祝福。照片只保存在这台设备的浏览器里。">
+<link rel="preload" href="./night.webp" as="image" fetchpriority="high"><link rel="icon" href="data:,"><link rel="preload" href="./vibes.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./style-XNPA2IDL.css">
+<style>:root{--preview:url("data:image/webp;base64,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")}</style><meta name="noel-release" content="git-d671b75e6aab"></head><body class="dawn loading">
+<main id="stage">
+<div id="land"></div><div id="light"></div>
+<div id="shadow"></div><div id="grove"><div id="backup"></div><canvas id="tree"></canvas></div><canvas id="weather"></canvas><canvas id="cinema" hidden></canvas><canvas id="magic" hidden></canvas>
+<section id="greeting">
+<div class="date">25 &nbsp; DECEMBER &nbsp; <span id="year">2026</span></div>
+<h1 lang="en">Merry<br><span>Christmas</span></h1>
+<div class="orn"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-star"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+</svg></div><p id="wish"></p>
+</section>
+<div id="veil"></div><div id="cards"></div>
+</main>
+<button id="skip" class="glass">跳过开场 <svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-player-skip-forward"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5v14l12 -7z" />
+  <path d="M20 5l0 14" />
+</svg></button>
+<header><div class="brand"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-snowflake"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 4l2 1l2 -1" />
+  <path d="M12 2v6.5l3 1.72" />
+  <path d="M17.928 6.268l.134 2.232l1.866 1.232" />
+  <path d="M20.66 7l-5.629 3.25l.01 3.458" />
+  <path d="M19.928 14.268l-1.866 1.232l-.134 2.232" />
+  <path d="M20.66 17l-5.629 -3.25l-2.99 1.738" />
+  <path d="M14 20l-2 -1l-2 1" />
+  <path d="M12 22v-6.5l-3 -1.72" />
+  <path d="M6.072 17.732l-.134 -2.232l-1.866 -1.232" />
+  <path d="M3.34 17l5.629 -3.25l-.01 -3.458" />
+  <path d="M4.072 9.732l1.866 -1.232l.134 -2.232" />
+  <path d="M3.34 7l5.629 3.25l2.99 -1.738" />
+</svg><div><b id="name">Noël</b><small>圣诞回忆树</small></div></div>
+<div class="actions">
+<button id="hand" class="glass" aria-label="手势控制"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hand-stop"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5" />
+  <path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5" />
+  <path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5" />
+  <path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+</svg><span>手势控制</span></button>
+<button id="snow" class="glass round" aria-label="切换飘雪" title="切换飘雪" aria-pressed="true"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-snowflake"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 4l2 1l2 -1" />
+  <path d="M12 2v6.5l3 1.72" />
+  <path d="M17.928 6.268l.134 2.232l1.866 1.232" />
+  <path d="M20.66 7l-5.629 3.25l.01 3.458" />
+  <path d="M19.928 14.268l-1.866 1.232l-.134 2.232" />
+  <path d="M20.66 17l-5.629 -3.25l-2.99 1.738" />
+  <path d="M14 20l-2 -1l-2 1" />
+  <path d="M12 22v-6.5l-3 -1.72" />
+  <path d="M6.072 17.732l-.134 -2.232l-1.866 -1.232" />
+  <path d="M3.34 17l5.629 -3.25l-.01 -3.458" />
+  <path d="M4.072 9.732l1.866 -1.232l.134 -2.232" />
+  <path d="M3.34 7l5.629 3.25l2.99 -1.738" />
+</svg></button>
+<button id="full" class="glass round" aria-label="全屏" title="全屏"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-maximize"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
+  <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+  <path d="M16 20h2a2 2 0 0 0 2 -2v-2" />
+</svg></button>
+</div></header>
+<div id="track" hidden><video id="webcam" muted autoplay playsinline></video><span id="tracking"></span></div>
+<footer>
+<button id="play" class="plain"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-player-play"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 4v16l13 -8z" />
+</svg>播放照片</button>
+<div id="center"><div id="hint">拖动旋转 &nbsp; · &nbsp; 点击照片放大 &nbsp; · &nbsp; 张开手掌欣赏</div>
+<nav class="glass">
+<button id="explore" class="gold"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-sparkles"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z" />
+</svg>欣赏照片</button>
+<button id="album"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-library-photo"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 3m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" />
+  <path d="M4.012 7.26a2.005 2.005 0 0 0 -1.012 1.737v10c0 1.1 .9 2 2 2h10c.75 0 1.158 -.385 1.5 -1" />
+  <path d="M17 7h.01" />
+  <path d="M7 13l3.644 -3.644a1.21 1.21 0 0 1 1.712 0l3.644 3.644" />
+  <path d="M15 12l1.644 -1.644a1.21 1.21 0 0 1 1.712 0l2.644 2.644" />
+</svg>相册</button>
+<button id="edit"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-heart"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+</svg>定制</button>
+<button id="guide"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-help"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M12 17l0 .01" />
+  <path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4" />
+</svg>玩法</button>
+</nav></div>
+<div id="extras"><button id="spin" class="glass" aria-pressed="false"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-rotate-360"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 16h4v4" />
+  <path d="M19.458 11.042c.86 -2.366 .722 -4.58 -.6 -5.9c-2.272 -2.274 -7.185 -1.045 -10.973 2.743c-3.788 3.788 -5.017 8.701 -2.744 10.974c2.227 2.226 6.987 1.093 10.74 -2.515" />
+</svg><span>自动旋转</span></button>
+<button id="hide" class="round glass" title="隐藏界面" aria-label="隐藏界面"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-eye-off"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+  <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />
+  <path d="M3 3l18 18" />
+</svg></button></div>
+</footer>
+<button id="restore" hidden class="glass round" aria-label="显示界面"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-eye"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+</svg></button>
+<section id="viewer" hidden>
+<button class="glass" id="back"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-christmas-tree"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 3l4 4l-2 1l4 4l-3 1l4 4h-14l4 -4l-3 -1l4 -4l-2 -1z" />
+  <path d="M14 17v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-3" />
+</svg>回到树下</button>
+<div class="rail"><button class="round glass" id="prev" aria-label="上一张"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-left"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M15 6l-6 6l6 6" />
+</svg></button>
+<div id="counter" aria-live="polite"></div>
+<button class="round glass" id="next" aria-label="下一张"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 6l6 6l-6 6" />
+</svg></button></div>
+<button id="zoom" class="glass"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-zoom-in"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M7 10l6 0" />
+  <path d="M10 7l0 6" />
+  <path d="M21 21l-6 -6" />
+</svg><span>选中放大</span></button>
+<button id="auto" class="glass" aria-label="播放或暂停"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-player-play"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 4v16l13 -8z" />
+</svg><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-player-pause"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+  <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+</svg></button>
+</section>
+<dialog id="sheet"><div class="panel"><button id="close" class="round" aria-label="关闭"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-x"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" />
+</svg></button>
+<section id="custom"><h2>定制圣诞树</h2>
+<label>名字<input id="who" maxlength="24" placeholder="写下你们的名字"></label>
+<label>祝福语<textarea id="message" rows="2" maxlength="60" placeholder="写一句圣诞祝福"></textarea></label>
+<fieldset><legend>雪夜主题</legend><div id="themes">
+<button data-theme="aurora">极光</button><button data-theme="rose">玫瑰</button><button data-theme="moon">月蓝</button>
+</div></fieldset><button id="save" class="gold wide">保存定制</button></section>
+<section id="library"><h2>我的相册</h2><p id="info"></p>
+<button id="add" class="gold wide"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-photo-plus"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M15 8h.01" />
+  <path d="M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5" />
+  <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4" />
+  <path d="M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg>批量添加照片</button>
+<input type="file" accept="image/*" hidden id="files" multiple>
+<div id="tools"><button id="all">全选</button><button id="replace"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-replace"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 3m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+  <path d="M15 15m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
+  <path d="M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3" />
+  <path d="M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3" />
+</svg>替换</button><button id="remove"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-trash"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 7l16 0" />
+  <path d="M10 11l0 6" />
+  <path d="M14 11l0 6" />
+  <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+  <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+</svg>删除</button></div>
+<div id="grid"></div><p class="small"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-lock"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
+  <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+  <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+</svg>照片仅保存在当前浏览器。清除网站数据会删除回忆，共用设备请使用不同的浏览器个人资料。</p>
+</section>
+<section id="tips"><h2>在树下看回忆</h2>
+<p>拖动旋转圣诞树，点照片放大。左右滑动或按键盘方向键翻页，点空白处或按 Esc 返回。</p>
+<ul><li><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hand-stop"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5" />
+  <path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5" />
+  <path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5" />
+  <path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+</svg>五指张开 <span>展开相册</span></li><li><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hand-move"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />
+  <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5" />
+  <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" />
+  <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+  <path d="M2.541 5.594a13.487 13.487 0 0 1 2.46 -1.427" />
+  <path d="M14 3.458c1.32 .354 2.558 .902 3.685 1.612" />
+</svg>手掌左右移动 <span>切换照片</span></li><li><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hand-finger"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />
+  <path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5" />
+  <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" />
+  <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+</svg>拇指和食指捏合 <span>选中放大</span></li><li><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hand-grab"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 11v-3.5a1.5 1.5 0 0 1 3 0v2.5" />
+  <path d="M11 9.5v-3a1.5 1.5 0 0 1 3 0v3.5" />
+  <path d="M14 7.5a1.5 1.5 0 0 1 3 0v2.5" />
+  <path d="M17 9.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+</svg>握拳 <span>回到树下</span></li></ul>
+<p>在光线充足处，让整只手入镜，保持动作片刻。再次张开手掌可退出放大。</p>
+<button class="gold wide" id="start">开启手势控制</button><p class="small">摄像头画面仅在本机处理。可以随时关闭。</p>
+<button id="replay" class="wide"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-player-play"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 4v16l13 -8z" />
+</svg>重播星光开场</button>
+<a href="./LICENSE.txt" target="_blank" rel="noopener">开源许可与致谢</a></section>
+</div><div id="alert" role="status" hidden></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./main-IHZEFRSI.js"></script></body></html>
+
